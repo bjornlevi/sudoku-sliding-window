@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sliding-Window Sudoku Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Sliding-Window Sudoku</p>
+          <h1>Window Sum Puzzle Viewer</h1>
+          <p class="lede">
+            Load generated puzzles and view the grid with sliding-window clues.
+            Clues show up as <span class="example">|x|</span>.
+          </p>
+        </div>
+        <div class="controls">
+          <label class="field">
+            <span>Dataset</span>
+            <select id="fileSelect"></select>
+          </label>
+          <label class="field">
+            <span>Jump to index</span>
+            <input id="indexInput" type="number" min="0" step="1" value="0" />
+          </label>
+          <div class="button-row">
+            <button id="prevBtn" type="button">Prev</button>
+            <button id="nextBtn" type="button">Next</button>
+            <button id="randomBtn" type="button">Random</button>
+          </div>
+          <label class="field upload">
+            <span>Load JSON</span>
+            <input id="fileInput" type="file" accept="application/json" />
+          </label>
+        </div>
+      </header>
+
+      <section class="board-panel">
+        <div class="board" id="board" aria-label="Sudoku board"></div>
+        <aside class="rules-card" aria-label="Sliding window rules">
+          <h2>Sliding-Window Clue Rules</h2>
+          <p class="rules-lede">Normal suduku rules apply.</p>
+          <ol>
+            <li>
+              Each row/column has an optional clue shown as <span class="rule-chip">|x|</span>.
+            </li>
+            <li>
+              Starting at the first cell, choose a contiguous window whose sum is exactly x.
+            </li>
+            <li>
+              The next window must start inside the previous window and also sum to x.
+            </li>
+            <li>
+              Continue this chain of overlapping windows until the final window ends at the last cell.
+            </li>
+          </ol>
+        </aside>
+      </section>
+
+      <footer class="note">
+        <p>
+          Tip: serve this folder with a local web server so the JSON files in
+          <code>generated_puzzles/</code> can be fetched.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
